@@ -1,156 +1,155 @@
 import Navbar from "@/components/Navbar";
+import { Link } from "react-router-dom";
 
-const MetricCard = ({ label, value, sub, subColor }: { label: string; value: string; sub?: string; subColor?: string }) => (
-  <div className="glass-panel rounded-sm p-6">
-    <span className="text-[10px] font-bold text-secondary-foreground uppercase tracking-[0.2em] block mb-3">{label}</span>
-    <div className="flex items-baseline gap-2">
-      <span className="font-heading text-3xl font-light text-secondary-foreground tabular-nums">{value}</span>
-      {sub && <span className={`text-xs font-medium ${subColor || "text-muted-foreground"}`}>{sub}</span>}
-    </div>
-  </div>
-);
+const features = [
+  {
+    icon: "📦",
+    title: "Smart Inventory",
+    desc: "Real-time stock tracking with automated reorder alerts and predictive analytics.",
+  },
+  {
+    icon: "💊",
+    title: "Prescription Management",
+    desc: "Streamlined workflow from intake to dispensing with clinical verification.",
+  },
+  {
+    icon: "👥",
+    title: "Patient Records",
+    desc: "Secure, HIPAA-compliant patient profiles with full medication history.",
+  },
+  {
+    icon: "📊",
+    title: "Analytics & Reports",
+    desc: "Insightful dashboards for tracking performance, compliance, and trends.",
+  },
+];
+
+const stats = [
+  { value: "99.9%", label: "Accuracy Rate" },
+  { value: "2,400+", label: "Pharmacies Served" },
+  { value: "4 min", label: "Avg Fill Time" },
+  { value: "24/7", label: "Support Available" },
+];
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-6 py-12">
-        {/* Hero */}
-        <div className="mb-12">
-          <h1 className="font-heading text-4xl md:text-5xl font-light text-secondary-foreground leading-[1.1] mb-6 tracking-tight">
-            Predictive pharmacology at{" "}
-            <span className="text-primary font-medium">zero latency.</span>
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-[55ch] mb-8 leading-relaxed">
-            Command center for high-velocity pharmaceutical logistics. Synchronizing clinical accuracy with predictive inventory movements.
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary-light/50" />
+        <div className="absolute top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+
+        <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 rounded-full text-primary text-sm font-medium mb-6">
+              <span className="size-2 bg-primary rounded-full animate-pulse" />
+              Next-gen pharmacy management
+            </div>
+            <h1 className="font-heading text-4xl md:text-6xl font-extrabold text-foreground leading-[1.1] tracking-tight mb-6">
+              Manage your pharmacy with{" "}
+              <span className="text-primary">confidence</span>
+            </h1>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
+              PharmaCare simplifies every step — from inventory tracking to prescription dispensing. Built for modern pharmacies that demand speed and precision.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/prescriptions"
+                className="green-gradient green-glow px-8 py-3.5 rounded-lg text-primary-foreground font-bold text-sm hover:opacity-90 transition-all"
+              >
+                Get Started
+              </Link>
+              <Link
+                to="/contact"
+                className="px-8 py-3.5 rounded-lg border-2 border-foreground text-foreground font-bold text-sm hover:bg-foreground hover:text-background transition-all"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-border bg-background">
+        <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className="font-heading text-3xl md:text-4xl font-extrabold text-foreground">{stat.value}</div>
+              <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="max-w-7xl mx-auto px-6 py-20">
+        <div className="text-center mb-14">
+          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-foreground mb-4">
+            Everything you need to run your pharmacy
+          </h2>
+          <p className="text-muted-foreground max-w-lg mx-auto">
+            A complete suite of tools designed for pharmacists, by pharmacists.
           </p>
-          <div className="flex gap-4">
-            <button className="px-6 py-3 bg-secondary-foreground text-background font-bold text-sm rounded-sm hover:bg-primary transition-all">
-              INITIALIZE WORKFLOW
-            </button>
-            <button className="px-6 py-3 border border-border text-secondary-foreground font-bold text-sm rounded-sm hover:bg-muted transition-all uppercase tracking-tight">
-              View Log Audit
-            </button>
-          </div>
         </div>
 
-        {/* Metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <MetricCard label="Dispensed / 24h" value="1,842" sub="+12.4%" subColor="text-success" />
-          <MetricCard label="Active Orders" value="47" sub="3 urgent" subColor="text-warning" />
-          <MetricCard label="Inventory Health" value="96.2%" sub="Optimal" />
-          <MetricCard label="Avg Fill Time" value="4:08" sub="min:sec" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature) => (
+            <div
+              key={feature.title}
+              className="soft-card p-6 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all group"
+            >
+              <div className="size-12 rounded-lg bg-primary-light flex items-center justify-center text-2xl mb-4 group-hover:animate-float">
+                {feature.icon}
+              </div>
+              <h3 className="font-heading font-bold text-foreground mb-2">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
+            </div>
+          ))}
         </div>
+      </section>
 
-        {/* Three Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Inventory */}
-          <div className="glass-panel rounded-sm flex flex-col">
-            <div className="p-4 border-b border-border flex justify-between items-center">
-              <span className="text-xs font-bold text-secondary-foreground uppercase tracking-widest">Predictive Stock</span>
-              <span className="text-[10px] text-primary">Auto-refill On</span>
-            </div>
-            <div className="p-4 space-y-4 flex-1">
-              {[
-                { name: "Amoxicillin 500mg", batch: "#X99-422", units: "42 Units", status: "Low Stock", color: "text-warning" },
-                { name: "Atorvastatin 20mg", batch: "#B21-881", units: "1,204 Units", status: "Optimal", color: "text-muted-foreground" },
-                { name: "Lisinopril 10mg", batch: "#K44-019", units: "892 Units", status: "Optimal", color: "text-muted-foreground" },
-              ].map((item) => (
-                <div key={item.batch} className="flex justify-between items-center">
-                  <div>
-                    <div className="text-sm text-secondary-foreground font-medium">{item.name}</div>
-                    <div className="text-[10px] text-muted-foreground">Batch {item.batch}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className={`text-sm font-mono ${item.color}`}>{item.units}</div>
-                    <div className={`text-[10px] uppercase font-bold ${item.color}`}>{item.status}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="p-4 bg-muted border-t border-border">
-              <span className="text-[10px] font-bold text-secondary-foreground uppercase tracking-tighter flex items-center justify-between">
-                Manage Catalog <span>→</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Active Stream */}
-          <div className="glass-panel rounded-sm flex flex-col">
-            <div className="p-4 border-b border-border flex justify-between items-center">
-              <span className="text-xs font-bold text-secondary-foreground uppercase tracking-widest">Active Stream</span>
-              <span className="text-[10px] text-success">Live Processing</span>
-            </div>
-            <div className="p-4 space-y-4 flex-1">
-              {[
-                { id: "#8842", doc: "Dr. Thorne", status: "Verifying", time: "1:42s", highlight: true },
-                { id: "#8841", doc: "Dr. Vance", status: "Dispensing", time: "3:15s", highlight: false },
-                { id: "#8840", doc: "Dr. Thorne", status: "Packaging", time: "4:08s", highlight: false },
-              ].map((order) => (
-                <div key={order.id} className={`flex items-center gap-4 border-l-2 pl-4 py-1 ${order.highlight ? "border-primary" : "border-border"}`}>
-                  <div>
-                    <div className="text-sm text-secondary-foreground font-medium uppercase">Order {order.id}</div>
-                    <div className="text-[10px] text-muted-foreground">Clinician: {order.doc}</div>
-                  </div>
-                  <div className="ml-auto text-right">
-                    <div className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.highlight ? "text-primary bg-primary/10" : "text-muted-foreground bg-muted"}`}>
-                      {order.status}
-                    </div>
-                    <div className="text-[10px] text-muted-foreground font-mono">{order.time}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="p-4 bg-muted border-t border-border">
-              <span className="text-[10px] font-bold text-secondary-foreground uppercase tracking-tighter flex items-center justify-between">
-                Open Console <span>→</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Clinical Uplink */}
-          <div className="glass-panel rounded-sm flex flex-col">
-            <div className="p-4 border-b border-border flex justify-between items-center">
-              <span className="text-xs font-bold text-secondary-foreground uppercase tracking-widest">Clinical Uplink</span>
-              <span className="text-[10px] text-muted-foreground">4 Direct Links</span>
-            </div>
-            <div className="p-4 space-y-4 flex-1">
-              {[
-                { initials: "AT", name: "Dr. Aris Thorne", role: "Oncology Specialist", online: true, roleColor: "text-primary" },
-                { initials: "EV", name: "Dr. Elena Vance", role: "General Practice", online: false, roleColor: "text-muted-foreground" },
-                { initials: "JK", name: "Julian Kord", role: "Pharmacy Tech", online: true, roleColor: "text-muted-foreground" },
-              ].map((contact) => (
-                <div key={contact.initials} className="flex items-center gap-3">
-                  <div className="size-10 rounded-full bg-muted border border-border flex items-center justify-center text-xs text-secondary-foreground font-medium italic">
-                    {contact.initials}
-                  </div>
-                  <div>
-                    <div className="text-sm text-secondary-foreground font-medium">{contact.name}</div>
-                    <div className={`text-[10px] ${contact.roleColor}`}>{contact.role}</div>
-                  </div>
-                  <div className={`ml-auto size-2 rounded-full ${contact.online ? "bg-success" : "bg-muted-foreground/50"}`} />
-                </div>
-              ))}
-            </div>
-            <div className="p-4 bg-muted border-t border-border">
-              <span className="text-[10px] font-bold text-secondary-foreground uppercase tracking-tighter flex items-center justify-between">
-                Directory & Comms <span>→</span>
-              </span>
-            </div>
-          </div>
+      {/* CTA */}
+      <section className="green-gradient">
+        <div className="max-w-7xl mx-auto px-6 py-16 text-center">
+          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-primary-foreground mb-4">
+            Ready to modernize your pharmacy?
+          </h2>
+          <p className="text-primary-foreground/80 max-w-md mx-auto mb-8">
+            Join thousands of pharmacies using PharmaCare for faster, safer operations.
+          </p>
+          <Link
+            to="/contact"
+            className="inline-block px-8 py-3.5 bg-background text-foreground font-bold text-sm rounded-lg hover:bg-foreground hover:text-background transition-all"
+          >
+            Get In Touch
+          </Link>
         </div>
+      </section>
 
-        {/* Footer telemetry */}
-        <div className="mt-12 flex flex-col md:flex-row justify-between items-start md:items-center py-6 border-t border-border/50">
-          <div className="flex gap-8 items-center text-[10px] font-mono text-muted-foreground/50">
-            <span>Uptime: 99.9992%</span>
-            <span>Protocol: AES-256</span>
+      {/* Footer */}
+      <footer className="border-t border-border bg-background">
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-2.5">
+            <div className="size-7 green-gradient rounded-lg flex items-center justify-center">
+              <span className="text-primary-foreground font-heading font-extrabold text-xs">+</span>
+            </div>
+            <span className="font-heading font-bold text-foreground">
+              Pharma<span className="text-primary">Care</span>
+            </span>
           </div>
-          <div className="mt-4 md:mt-0 text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest">
-            © 2026 Lumina Operational Systems
+          <div className="flex gap-8 text-sm text-muted-foreground">
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
+            <Link to="/inventory" className="hover:text-foreground transition-colors">Inventory</Link>
+            <Link to="/prescriptions" className="hover:text-foreground transition-colors">Prescriptions</Link>
+            <Link to="/contact" className="hover:text-foreground transition-colors">Contact</Link>
           </div>
+          <p className="text-xs text-muted-foreground">© 2026 PharmaCare. All rights reserved.</p>
         </div>
-      </main>
+      </footer>
     </div>
   );
 };
